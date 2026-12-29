@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_raw/
+Disallow: /_tools/
+
+Sitemap: https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/sitemap.xml
