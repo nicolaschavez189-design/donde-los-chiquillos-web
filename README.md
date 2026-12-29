@@ -40,14 +40,14 @@ README.md                  Este archivo
 COMO-ACTUALIZAR-PRECIOS.md Guía paso a paso para el local
 GUIA-GOOGLE-NEGOCIO.md     Guía y textos listos para Google Business Profile
 _raw/ y _tools/            Material de trabajo (no se publica en la web)
-.github/workflows/         Publicación automática a Cloudflare al subir cambios a GitHub
+worker.js                  Worker de Cloudflare: entrega /productos.js leído desde GitHub
 wrangler.toml              Configuración de Cloudflare Workers
 ```
 
 ## Cómo actualizar los precios
 
 Está explicado paso a paso en [`COMO-ACTUALIZAR-PRECIOS.md`](COMO-ACTUALIZAR-PRECIOS.md).
-Resumen: pie de página → **Panel de precios** → cambiar valores → **Descargar productos.js** → subir ese archivo a GitHub reemplazando el actual. En 1 a 3 minutos queda actualizado en la web.
+Resumen: pie de página → **Panel de precios** → cambiar valores → **Descargar productos.js** → subir ese archivo a GitHub reemplazando el actual. En 1 a 2 minutos queda actualizado en la web.
 
 ## Cómo se publica (para quien mantenga el proyecto)
 
@@ -61,22 +61,32 @@ La rama principal es `main`.
 El sitio se sirve como **Worker con archivos estáticos** llamado `donde-los-chiquillos-2-0`, en la cuenta de Cloudflare de Nicolás:
 https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/
 
-La publicación es automática: el repositorio incluye el flujo de GitHub Actions
-`.github/workflows/deploy.yml`. Cada vez que se sube un cambio a `main` (por ejemplo,
-`productos.js` con precios nuevos), GitHub:
+### Cómo se actualizan los precios (automático)
 
-1. arma una carpeta `dist/` solo con los archivos públicos (`index.html`, `styles.css`,
-   `app.js`, `productos.js`, `robots.txt`, `sitemap.xml` y `assets/`);
-2. ejecuta `wrangler deploy` usando `wrangler.toml`;
-3. Cloudflare publica la versión nueva en 1 a 3 minutos.
+La web pública pide el archivo de precios a la dirección `https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/productos.js`.
+Esa dirección la atiende `worker.js`, que **lee `productos.js` directamente desde GitHub**
+(`raw.githubusercontent.com/.../main/productos.js`) y lo entrega con caché de menos de un minuto.
 
-Los datos de acceso a Cloudflare están guardados como **secretos cifrados** del repositorio
-(`CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`), no dentro de los archivos.
-El resultado de cada publicación se ve en GitHub → pestaña **Actions**.
+Por eso, cuando el local sube `productos.js` a GitHub (rama `main`), la web muestra los precios
+nuevos en **1 a 2 minutos**, sin volver a publicar ni tocar Cloudflare. Si GitHub no respondiera,
+el Worker entrega la última copia local publicada (respaldo).
 
-Para publicar a mano desde el computador (sin GitHub Actions) se puede usar Wrangler:
-armar una carpeta con los archivos públicos y ejecutar `npx wrangler deploy` con un
-`wrangler.toml` que apunte a esa carpeta.
+Los demás archivos (diseño, textos, fotos, `index.html`, `styles.css`, `app.js`) sí son estáticos:
+si se cambian, hay que volver a desplegar el Worker. Para eso se arma una carpeta con los archivos
+públicos + `worker.js` + `wrangler.toml` (ver configuración más abajo) y se ejecuta `wrangler deploy`
+con un token de Cloudflare que tenga permiso "Workers Scripts: Edit".
+
+Configuración usada: ver `wrangler.toml` (directorio `.` con binding `ASSETS` y
+`run_worker_first = ["/productos.js"]`) y `.assetsignore`, que deja fuera de la web a
+`worker.js`, `wrangler.toml`, la documentación, `_raw/` y `_tools/`.
+
+```bash
+# desde la raíz del proyecto, con Wrangler instalado y CLOUDFLARE_API_TOKEN en el entorno
+wrangler deploy
+```
+
+Ojo: en este repositorio la carpeta que se publica es la raíz (los archivos del sitio están ahí).
+En la publicación inicial se usó una carpeta `public/` temporal equivalente.
 
 ## Datos que conviene confirmar con el cliente
 
