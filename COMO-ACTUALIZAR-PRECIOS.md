@@ -23,8 +23,8 @@ Hay dos formas de cambiarlos. La **Opción A** es la más fácil.
    - Toca el lápiz (Edit).
    - Borra todo lo que aparece y pega todo el contenido del archivo que descargaste (puedes abrirlo con el Bloc de notas).
    - Toca **Commit changes** y confirma.
-9. Espera **1 a 3 minutos**. GitHub publica solo en Cloudflare (puedes ver el avance en la pestaña **Actions** del repositorio) y la página muestra los precios nuevos.
-   Si en Actions aparece una cruz roja, avísame con una captura para revisarlo: la página anterior sigue funcionando mientras tanto.
+9. Espera **1 a 2 minutos** y recarga la página (en computador `Ctrl + F5`; en celular cierra y vuelve a abrir la pestaña). La web lee los precios directo del archivo de GitHub, así que no tienes que tocar Cloudflare ni pedir que la vuelvan a publicar.
+   Si algo no cambia, revisa en GitHub que el archivo `productos.js` muestre tu precio nuevo en la rama `main`.
 
 > Importante: el panel no cambia la página pública por sí solo. Los cambios quedan
 > en tu navegador hasta que subas el `productos.js` nuevo a GitHub.
@@ -54,7 +54,7 @@ Hay dos formas de cambiarlos. La **Opción A** es la más fácil.
 "actualizado": "28-12-2026"
 ```
 
-5. Toca **Commit changes** y confirma. En 1 a 3 minutos GitHub publica el cambio en Cloudflare (pestaña **Actions** del repositorio) y la web ya muestra los precios nuevos.
+5. Toca **Commit changes** y confirma. En 1 a 2 minutos la web muestra los precios nuevos (recarga con `Ctrl + F5` o cierra y abre la pestaña en el celular).
 
 > Reglas de oro: no borres comas, llaves ni comillas. Si te equivocas, en GitHub
 > puedes ver el historial del archivo y volver a una versión anterior.
@@ -81,4 +81,5 @@ Si necesitas cambiar algo ahí y no te sientes seguro, pídelo y lo hacemos junt
 1. Revisa que el archivo se llame exactamente `productos.js` (minúsculas).
 2. Revisa que no falten comas ni llaves (el panel descargado ya viene correcto).
 3. Fuerza la recarga del navegador: `Ctrl + F5` en computador, o cierra y vuelve a abrir la pestaña en el celular.
-4. Entra a Cloudflare → Workers & Pages → `donde-los-chiquillos-2-0` → revisa que el último deployment esté activo. Si no cambió, entra a GitHub → pestaña **Actions** → "Publicar web en Cloudflare" y revisa si la última ejecución salió en verde o roja.
+4. Revisa que el archivo `productos.js` en GitHub tenga tu cambio (rama `main`) y que la página que estás mirando sea la dirección oficial: https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/
+5. Si en GitHub el archivo quedó bien pero la web sigue igual después de 3 minutos, avísame con el nombre del producto y el precio nuevo para revisarlo.
