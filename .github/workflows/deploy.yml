@@ -1,0 +1,38 @@
+name: Publicar web en Cloudflare
+
+# Cada vez que se sube un cambio a la rama main (por ejemplo, productos.js con
+# precios nuevos), GitHub arma una copia limpia del sitio y la publica en
+# Cloudflare Workers. Tambien se puede ejecutar a mano desde la pestana Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar solo los archivos publicos del sitio
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js productos.js robots.txt sitemap.xml dist/
+          cp -r assets dist/assets
+
+      - name: Publicar en Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
