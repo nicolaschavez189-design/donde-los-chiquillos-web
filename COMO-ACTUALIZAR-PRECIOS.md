@@ -23,7 +23,7 @@ Hay dos formas de cambiarlos. La **Opción A** es la más fácil.
    - Toca el lápiz (Edit).
    - Borra todo lo que aparece y pega todo el contenido del archivo que descargaste (puedes abrirlo con el Bloc de notas).
    - Toca **Commit changes** y confirma.
-9. Espera **1 a 2 minutos** y recarga la página (en computador `Ctrl + F5`; en celular cierra y vuelve a abrir la pestaña). La web lee los precios directo del archivo de GitHub, así que no tienes que tocar Cloudflare ni pedir que la vuelvan a publicar.
+9. Vuelve a la web y recarga la página (en computador `Ctrl + F5`; en celular cierra y vuelve a abrir la pestaña). La web lee los precios directo del archivo de GitHub, así que no tienes que tocar Cloudflare ni pedir que la vuelvan a publicar: el precio nuevo aparece en menos de un minuto.
    Si algo no cambia, revisa en GitHub que el archivo `productos.js` muestre tu precio nuevo en la rama `main`.
 
 > Importante: el panel no cambia la página pública por sí solo. Los cambios quedan
@@ -54,7 +54,7 @@ Hay dos formas de cambiarlos. La **Opción A** es la más fácil.
 "actualizado": "28-12-2026"
 ```
 
-5. Toca **Commit changes** y confirma. En 1 a 2 minutos la web muestra los precios nuevos (recarga con `Ctrl + F5` o cierra y abre la pestaña en el celular).
+5. Toca **Commit changes** y confirma. Vuelve a la web y recarga (`Ctrl + F5`, o cierra y abre la pestaña en el celular): el precio nuevo aparece en menos de un minuto.
 
 > Reglas de oro: no borres comas, llaves ni comillas. Si te equivocas, en GitHub
 > puedes ver el historial del archivo y volver a una versión anterior.
