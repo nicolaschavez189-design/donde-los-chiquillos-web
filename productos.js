@@ -21,33 +21,100 @@
 
 window.CHIGUILLOS = {
   negocio: {
-    whatsapp: "56982754409",
-    minimoDespacho: 70000,
-    actualizado: "28-12-2026"
+   whatsapp: "56982754409",
+   minimoDespacho: 70000,
+   actualizado: "29-12-2026"
   },
   productos: [
+    // ===== POLLO =====
+    {
+      id: "pechuga-deshuesada",
+      nombre: "Pechuga deshuesada",
+      categoria: "Pollo",
+      precio: 6000,
+      imagen: "assets/img/pechuga-deshuesada.jpg",
+      disponible: true
+    },
+    {
+      id: "pechuga-con-hueso",
+      nombre: "Pechuga con hueso",
+      categoria: "Pollo",
+      precio: 5190,
+      imagen: "assets/img/pechuga-con-hueso.jpg",
+      disponible: true
+    },
+    {
+      id: "patas-de-pollo",
+      nombre: "Patas de pollo",
+      categoria: "Pollo",
+      precio: 2290,
+      imagen: "assets/img/patas-de-pollo.jpg",
+      disponible: true
+    },
+    {
+      id: "truto-entero",
+      nombre: "Truto entero",
+      categoria: "Pollo",
+      precio: 4000,
+      imagen: "assets/img/truto-entero.jpg",
+      disponible: true
+    },
+    {
+      id: "truto-largo",
+      nombre: "Truto largo",
+      categoria: "Pollo",
+      precio: 3000,
+      imagen: "assets/img/truto-largo.jpg",
+      disponible: true
+    },
+    {
+      id: "truto-ala",
+      nombre: "Truto ala",
+      categoria: "Pollo",
+      precio: 3700,
+      imagen: "assets/img/truto-ala.jpg",
+      disponible: true
+    },
+    {
+      id: "ala",
+      nombre: "Ala",
+      categoria: "Pollo",
+      precio: 3600,
+      imagen: "assets/img/ala.jpg",
+      disponible: true
+    },
+    {
+      id: "pollo-entero",
+      nombre: "Pollo entero",
+      categoria: "Pollo",
+      precio: 3590,
+      imagen: "assets/img/pollo-entero.jpg",
+      disponible: true
+    },
+    {
+      id: "contre",
+      nombre: "Contre",
+      categoria: "Pollo",
+      precio: 3990,
+      imagen: "assets/img/contre.jpg",
+      disponible: true
+    },
+    {
+      id: "panita",
+      nombre: "Panita de pollo",
+      categoria: "Pollo",
+      precio: 2600,
+      imagen: "assets/img/panita.jpg",
+      disponible: true
+    },
+
+    // ===== VACUNO =====
     {
       id: "lomo-liso",
       nombre: "Lomo liso",
       categoria: "Vacuno",
       precio: 15990,
       imagen: "assets/img/lomo-liso.jpg",
-      disponible: true
-    },
-    {
-      id: "asado-carnicero",
-      nombre: "Asado carnicero",
-      categoria: "Vacuno",
-      precio: 10990,
-      imagen: "assets/img/asado-carnicero.jpg",
-      disponible: true
-    },
-    {
-      id: "posta-rosada",
-      nombre: "Posta rosada",
-      categoria: "Vacuno",
-      precio: 12000,
-      imagen: "assets/img/posta-rosada.jpg",
       disponible: true
     },
     {
@@ -59,6 +126,86 @@ window.CHIGUILLOS = {
       disponible: true
     },
     {
+      id: "posta-rosada",
+      nombre: "Posta rosada",
+      categoria: "Vacuno",
+      precio: 12000,
+      imagen: "assets/img/posta-rosada.jpg",
+      disponible: true
+    },
+    {
+      id: "asado-carnicero",
+      nombre: "Carnicero",
+      categoria: "Vacuno",
+      precio: 10990,
+      imagen: "assets/img/asado-carnicero.jpg",
+      disponible: true
+    },
+    {
+      id: "molida-especial",
+      nombre: "Molida especial",
+      categoria: "Vacuno",
+      precio: 10990,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "churrasco",
+      nombre: "Churrasco",
+      categoria: "Vacuno",
+      precio: 12000,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "costilla-coluda",
+      nombre: "Costilla coluda",
+      categoria: "Vacuno",
+      precio: 7990,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "longaniza",
+      nombre: "Longaniza",
+      categoria: "Vacuno",
+      precio: 6490,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "guatita",
+      nombre: "Guatita",
+      categoria: "Vacuno",
+      precio: 5980,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "patas-de-vaca",
+      nombre: "Patas de vaca",
+      categoria: "Vacuno",
+      precio: 4890,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "chunchule",
+      nombre: "Chunchule",
+      categoria: "Vacuno",
+      precio: 4890,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "panita-vacuno",
+      nombre: "Panita de vacuno",
+      categoria: "Vacuno",
+      precio: 4980,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
       id: "cazuela",
       nombre: "Cazuela",
       categoria: "Vacuno",
@@ -66,6 +213,8 @@ window.CHIGUILLOS = {
       imagen: "assets/img/cazuela.jpg",
       disponible: true
     },
+
+    // ===== CHANCHO (CERDO) =====
     {
       id: "costillar-con-panceta",
       nombre: "Costillar con panceta",
@@ -83,19 +232,43 @@ window.CHIGUILLOS = {
       disponible: true
     },
     {
+      id: "chuleta-parrillera",
+      nombre: "Chuleta parrillera",
+      categoria: "Cerdo",
+      precio: 5190,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "chuleta-centro",
+      nombre: "Chuleta centro",
+      categoria: "Cerdo",
+      precio: 4990,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "bistec-de-cerdo",
+      nombre: "Bistec de cerdo",
+      categoria: "Cerdo",
+      precio: 3990,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
+      id: "cazuela-cerdo",
+      nombre: "Cazuela cerdo",
+      categoria: "Cerdo",
+      precio: 3990,
+      imagen: "assets/img/foto-pendiente.svg",
+      disponible: true
+    },
+    {
       id: "patas-de-chancho",
       nombre: "Patas de chancho",
       categoria: "Cerdo",
       precio: 3290,
       imagen: "assets/img/patas-de-chancho.jpg",
-      disponible: true
-    },
-    {
-      id: "panita",
-      nombre: "Panita",
-      categoria: "Cerdo",
-      precio: 2600,
-      imagen: "assets/img/panita.jpg",
       disponible: true
     }
   ]
