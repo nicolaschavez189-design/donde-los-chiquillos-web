@@ -30,7 +30,7 @@ window.CHIGUILLOS = {
       id: "lomo-liso",
       nombre: "Lomo liso",
       categoria: "Vacuno",
-      precio: 16090,
+      precio: 15990,
       imagen: "assets/img/lomo-liso.jpg",
       disponible: true
     },
