@@ -47,7 +47,7 @@ wrangler.toml              Configuración de Cloudflare Workers
 ## Cómo actualizar los precios
 
 Está explicado paso a paso en [`COMO-ACTUALIZAR-PRECIOS.md`](COMO-ACTUALIZAR-PRECIOS.md).
-Resumen: pie de página → **Panel de precios** → cambiar valores → **Descargar productos.js** → subir ese archivo a GitHub reemplazando el actual. En 1 a 2 minutos queda actualizado en la web.
+Resumen: pie de página → **Panel de precios** → cambiar valores → **Descargar productos.js** → subir ese archivo a GitHub reemplazando el actual. En menos de un minuto queda actualizado en la web.
 
 ## Cómo se publica (para quien mantenga el proyecto)
 
@@ -65,11 +65,18 @@ https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/
 
 La web pública pide el archivo de precios a la dirección `https://donde-los-chiquillos-2-0.nicolaschavez189.workers.dev/productos.js`.
 Esa dirección la atiende `worker.js`, que **lee `productos.js` directamente desde GitHub**
-(`raw.githubusercontent.com/.../main/productos.js`) y lo entrega con caché de menos de un minuto.
+usando la API de GitHub (secreto `GITHUB_TOKEN` del Worker). Lo que se guarde en el archivo
+`productos.js` del repositorio (rama `main`) se ve en la web **al instante** al recargar
+(el navegador guarda la copia anterior como máximo 30 segundos).
 
-Por eso, cuando el local sube `productos.js` a GitHub (rama `main`), la web muestra los precios
-nuevos en **1 a 2 minutos**, sin volver a publicar ni tocar Cloudflare. Si GitHub no respondiera,
-el Worker entrega la última copia local publicada (respaldo).
+Por eso, cuando el local sube `productos.js` a GitHub, la web muestra los precios nuevos
+en menos de un minuto, sin volver a publicar ni tocar Cloudflare.
+
+Respaldos: si la API de GitHub fallara o el token venciera, el Worker lee `raw.githubusercontent.com`
+(puede demorar hasta 5 minutos). Si GitHub no responde, entrega la última copia local publicada.
+Ojo: el `GITHUB_TOKEN` guardado en el Worker vence el **23-03-2027**; cuando se acerque esa fecha
+hay que crear un token nuevo (permiso solo de lectura de contenido del repositorio) y actualizar
+el secreto con `wrangler secret put GITHUB_TOKEN`.
 
 Los demás archivos (diseño, textos, fotos, `index.html`, `styles.css`, `app.js`) sí son estáticos:
 si se cambian, hay que volver a desplegar el Worker. Para eso se arma una carpeta con los archivos
