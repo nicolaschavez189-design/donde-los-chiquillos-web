@@ -1,0 +1,13 @@
+# Configuración de Cloudflare Workers para la web de Donde Los Chiquillos 2.0.
+# El flujo automático (.github/workflows/deploy.yml) copia los archivos públicos
+# a la carpeta "dist" y ejecuta "wrangler deploy" en Cloudflare.
+
+name = "donde-los-chiquillos-2-0"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
