@@ -1,0 +1,12 @@
+# Archivos y carpetas que NO se publican en la web (solo quedan en GitHub / computador)
+_raw
+_tools
+_assets_ignore
+wrangler.toml
+worker.js
+README.md
+COMO-ACTUALIZAR-PRECIOS.md
+GUIA-GOOGLE-NEGOCIO.md
+.assetsignore
+.github
+.git
