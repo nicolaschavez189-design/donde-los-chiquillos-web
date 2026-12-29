@@ -6,7 +6,7 @@
 
    COMO SE EDITA (sin saber programar):
    - "precio": escribe el precio en pesos, SIN puntos y SIN $.
-     Ejemplo: para $15.990 escribe 15990
+     Ejemplo: para $15.990 escribe 16090
    - "disponible": true = se muestra y se puede pedir.
      false = aparece como "Agotado hoy" y no se puede pedir.
    - No borres las comas ni las llaves. Si dudas, usa el
@@ -30,7 +30,7 @@ window.CHIGUILLOS = {
       id: "lomo-liso",
       nombre: "Lomo liso",
       categoria: "Vacuno",
-      precio: 15990,
+      precio: 16090,
       imagen: "assets/img/lomo-liso.jpg",
       disponible: true
     },
